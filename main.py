@@ -1,24 +1,15 @@
 import pandas as pd
 
-from analysis import changeData1, longest_fall
-from getdata import getData
-from graphs import show_graphs
-
+from analysis import changeData, longest_fall
+from getdata import getDataFromCSV
 
 def main():
-    # Read the CSV file
-    df = pd.read_csv('0a.csv')
-
-    # Extract the bust and index columns (used for graphing)
-    bust_data = df['bust']
-    indices = df['index']
-
+    
     # Load new_vals from CSV (bust6 column)
-    new_vals = getData('0a.csv')
-    new_vals.reverse()
-
+    new_vals = getDataFromCSV('CSVs//0a.csv')
+    print(f'Loaded {len(new_vals)} values from CSV.')
     # Build changed_vals and keep same ordering as original
-    changed_vals = changeData1(new_vals)
+    changed_vals = changeData(new_vals)
     changed_vals.reverse()
 
     # show_graphs(indices, bust_data, new_vals, changed_vals)

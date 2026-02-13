@@ -1,19 +1,19 @@
 import pandas as pd
 
 
-def changeData(data):
-    if data >= 2:
-        return 2
+def changeItemTo(item, threshold=2):
+    if item >= threshold:
+        return threshold
     else:
         return 0
 
 
-def changeData1(data, output_path='c.csv'):
+def changeData(data, output_path='Result\convertResult.csv'):
     changed_vals = []
     total = 0.00
     for i in range(len(data)):
         total += data[i]
-        changed_vals.append(round(total, 2))
+        changed_vals.append(changeItemTo(data[i], 2))
     out_df = pd.DataFrame({'Data': changed_vals})
     out_df.to_csv(output_path, index=False)
     return changed_vals
